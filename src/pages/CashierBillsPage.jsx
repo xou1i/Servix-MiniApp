@@ -5,9 +5,10 @@ import { ORDER_STATUS } from '../utils/status';
 import { formatIQD } from '../utils/currencyFormatter';
 import PrintableReceipt from '../features/orders/components/shared/PrintableReceipt';
 import { paymentsService } from '../services/payments.service';
+import { ordersService } from '../services/orders.service';
 
 function CashierBillsPage({ roleKey }) {
-  const { orders, language, refetchOrders } = useAppState();
+  const { orders, language, refetchOrders, updateOrderStatus } = useAppState();
   const isAr = language !== 'en';
   const [printOrder, setPrintOrder] = useState(null);
   const [processingId, setProcessingId] = useState(null);
@@ -40,6 +41,16 @@ function CashierBillsPage({ roleKey }) {
         notes: ''
       });
       
+      // Update the order status to Completed so it moves to the History tab
+      try {
+        await ordersService.updateStatus(orderId, 'Completed');
+      } catch (statusErr) {
+        console.warn('Could not update status to Completed on backend:', statusErr);
+      }
+      
+      // Optimistically update local state to 'paid' so order appears in History immediately
+      updateOrderStatus(orderId, 'paid');
+
       const newPaidIds = [...paidIds, orderId];
       setPaidIds(newPaidIds);
       localStorage.setItem('servix_paid_invoices', JSON.stringify(newPaidIds));

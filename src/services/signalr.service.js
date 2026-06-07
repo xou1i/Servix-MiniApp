@@ -19,7 +19,7 @@ let connection = null;
  */
 function getHubUrl() {
   if (import.meta.env.DEV) return '/orderHub';
-  const backendOrigin = import.meta.env.VITE_BACKEND_ORIGIN || 'https://restaurantsystem-oe83.onrender.com';
+  const backendOrigin = import.meta.env.VITE_BACKEND_ORIGIN || 'https://restaurant-api-production-c072.up.railway.app';
   return `${backendOrigin}/orderHub`;
 }
 

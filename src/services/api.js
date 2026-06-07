@@ -8,7 +8,7 @@ import axios from 'axios';
 
 const api = axios.create({
   // Use root in dev to trigger proxy, or full origin in prod
-  baseURL: import.meta.env.DEV ? '' : (import.meta.env.VITE_BACKEND_ORIGIN || 'https://restaurantsystem-oe83.onrender.com'),
+  baseURL: import.meta.env.DEV ? '' : (import.meta.env.VITE_BACKEND_ORIGIN || 'https://restaurant-api-production-c072.up.railway.app'),
   timeout: 15_000,
   headers: {
     'Content-Type': 'application/json'

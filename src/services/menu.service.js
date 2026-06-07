@@ -27,7 +27,7 @@ export const menuService = {
    * GET /api/v1/Departments
    */
   getDepartments: async () => {
-    const { data } = await api.get('/Departments');
+    const { data } = await api.get('/Departments/active');
     return unwrap(data);
   },
 

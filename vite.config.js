@@ -15,7 +15,7 @@ export default defineConfig(({ mode }) => {
     server: {
       proxy: {
         '/api': {
-          target: env.VITE_BACKEND_ORIGIN || 'https://restaurantsystem-oe83.onrender.com',
+          target: env.VITE_BACKEND_ORIGIN || 'https://restaurant-api-production-c072.up.railway.app',
           changeOrigin: true,
           secure: false,
           headers: {
@@ -24,7 +24,7 @@ export default defineConfig(({ mode }) => {
           }
         },
         '/orderHub': {
-          target: env.VITE_BACKEND_ORIGIN || 'https://restaurantsystem-oe83.onrender.com',
+          target: env.VITE_BACKEND_ORIGIN || 'https://restaurant-api-production-c072.up.railway.app',
           changeOrigin: true,
           secure: false,
           ws: true,
