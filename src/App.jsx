@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import DashboardLayout from './layouts/DashboardLayout';
 import RoleGuard from './components/RoleGuard';
 import { useAppState } from './hooks/useAppState';
@@ -88,6 +89,9 @@ function App() {
 
       {/* Global modal — accessible on every route including /pos */}
       <OrderContextModal />
+      
+      {/* Vercel Web Analytics */}
+      <Analytics />
     </>
   );
 }
